@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getDemos, getPosts } from "@/lib/db/queries";
+import { interviewUpdated, topics } from "@/lib/interview";
 import { absoluteUrl } from "@/lib/seo";
 import { services } from "@/lib/site";
 
@@ -17,6 +18,7 @@ const pages: { path: string; priority: number; freq: Freq }[] = [
   { path: "/audit", priority: 0.8, freq: "monthly" },
   { path: "/roi", priority: 0.7, freq: "monthly" },
   { path: "/care", priority: 0.8, freq: "monthly" },
+  { path: "/interview", priority: 0.8, freq: "monthly" },
   { path: "/referral", priority: 0.5, freq: "yearly" },
   { path: "/industries", priority: 0.8, freq: "monthly" },
   { path: "/faq", priority: 0.7, freq: "monthly" },
@@ -34,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((p) => ({ url: absoluteUrl(p.path), changeFrequency: p.freq, priority: p.priority })),
     ...services.map((s) => ({ url: absoluteUrl(`/services/${s.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...topics.map((t) => ({ url: absoluteUrl(`/interview/${t.slug}`), lastModified: interviewUpdated, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...demos.map((d) => ({ url: absoluteUrl(`/demos/${d.slug}`), changeFrequency: "monthly" as const, priority: 0.6 })),
     ...posts.map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: p.updated, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];

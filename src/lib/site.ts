@@ -44,6 +44,7 @@ export const nav = [
   { href: "/builder", label: "Site Builder" },
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Insights" },
+  { href: "/interview", label: "Interview" },
 ] as const;
 
 /** Shown in the slim bar above the header. */

@@ -17,6 +17,7 @@ Website for a web and software services company (websites, apps, CRM, ERP, AI an
 - **Dark mode toggle** (remembered per device, starts from the system setting) and a **next free consultation slot** pill
 - Lead **auto-replies**: when Resend is configured, visitors get an acknowledgement email (leads from `audit`, `newsletter`, `referral` are tagged by source in the admin)
 - **Care plans** (`/care`, `carePlans` in `src/lib/site.ts`): monthly Stripe subscriptions, activated by the webhook, plus a passwordless **client portal** (`/portal`: emailed sign-in link, plans, orders, consultations and support requests with replies) and admin screens for **Care plans** and **Support requests** (`/admin/care`, `/admin/tickets`). Needs `AUTH_SECRET` and working email (SMTP) for sign-in links
+- **Interview questions** (`/interview` and `/interview/<language>`): 20 programming languages with 10 scenario questions and answers each, FAQ structured data, sitemap entries and site search. Content lives in `src/lib/interview/`
 - **Currency switcher** (USD / AED / INR) for all prices, with matching Stripe charges (rates in `src/lib/currency.ts`)
 - **Stripe Checkout**: website-builder subscriptions and paid consultation bookings, signature-verified webhook
 - **Search**: full results page (`/search`) over services, articles, demos, team and website types, plus a Cmd/Ctrl+K palette

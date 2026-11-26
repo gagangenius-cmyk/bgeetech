@@ -31,6 +31,8 @@ const intros: [match: (p: string) => boolean, text: string][] = [
   [(p) => p === "/contact", "This is Contact. Send the form, WhatsApp us, or ask me. You'll also find our location on the map. We reply within one business day."],
   [(p) => p === "/demos", "Demos! Try working versions of our CRM, POS, HRMS and more. Filter by category, then open one."],
   [(p) => p.startsWith("/demos/"), "This is the {h1} demo. Open the live demo, or ask us for a guided walkthrough."],
+  [(p) => p === "/interview", "Practising for an interview? Pick a language. Each page has scenario questions with model answers."],
+  [(p) => p.startsWith("/interview/"), "These are {h1}. Try each scenario yourself first, then open the answer."],
   [(p) => p === "/care", "These are care plans: updates, backups, security and hours of fixes every month. Pick a plan and I will take you to secure checkout."],
   [(p) => p.startsWith("/portal"), "Welcome to the client portal. Here you can see your plans and orders, and ask the team for fixes."],
   [(p) => p === "/industries", "Pick your industry to see the problems we solve for it, what we build, and a live demo."],

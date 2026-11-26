@@ -20,6 +20,7 @@ const company = [
 ];
 
 const tools = [
+  { href: "/interview", label: "Interview questions" },
   { href: "/estimate", label: "Cost estimator" },
   { href: "/audit", label: "Free website audit" },
   { href: "/roi", label: "ROI calculator" },

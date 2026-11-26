@@ -1,5 +1,6 @@
 import "server-only";
 import { getDemos, getPosts } from "@/lib/db/queries";
+import { topics } from "@/lib/interview";
 import { industries } from "@/lib/builder/industries";
 import { nav, plans, services } from "@/lib/site";
 import { team } from "@/lib/team";
@@ -55,6 +56,7 @@ export async function searchSite(query: string): Promise<{ terms: string[]; hits
   }
   for (const n of nav) push({ kind: "Page", title: n.label, href: n.href, snippet: "" }, score(terms, { title: n.label }));
   push({ kind: "Page", title: "Pricing and plans", href: "/pricing", snippet: plans.map((p) => p.name).join(", ") }, score(terms, { title: "pricing plans cost price", body: plans.map((p) => p.name + " " + p.blurb).join(" ") }));
+  for (const t of topics) push({ kind: "Page", title: `${t.name} interview questions`, href: `/interview/${t.slug}`, snippet: t.intro }, score(terms, { title: `${t.name} ${t.slug} interview questions`, body: t.qa.map(([q]) => q).join(" ") }));
   push({ kind: "Page", title: "Website care plans", href: "/care", snippet: "Monthly updates, backups, security and fixes for your website." }, score(terms, { title: "care plan maintenance support backup security monthly subscription" }));
   push({ kind: "Page", title: "ROI calculator", href: "/roi", snippet: "Estimate the time and money automation could save you." }, score(terms, { title: "roi calculator savings automation payback" }));
   push({ kind: "Page", title: "Industries", href: "/industries", snippet: "Solutions for real estate, immigration, clinics, restaurants, retail, education and more." }, score(terms, { title: "industries real estate immigration clinic restaurant retail education logistics startup" }));
