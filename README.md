@@ -7,7 +7,7 @@ Website for a web and software services company (websites, apps, CRM, ERP, AI an
 - Product catalogue (15): websites, web and mobile apps, CRM, ERP, POS and HRMS, e-commerce, AI, automation, bug fixing and maintenance, design, SEO, hosting, security and consulting
 - **Free first 30-minute consultation** (no payment); 60-minute deep-dives are paid via Stripe
 - Pricing with 6 packages plus a **custom package calculator**; project estimator; animated **AI-style hero slider**
-- **Dynamic blog** (38 starter articles) and **product demos** (CRM, POS, HRMS...) managed from the admin panel
+- **Dynamic blog** (40 starter articles) and **product demos** (CRM, POS, HRMS...) managed from the admin panel
 - **Website builder** (`/builder`): business details, 90+ business types, 100 colour themes + custom colours, 8 styles, live Desktop/Tablet/Mobile preview, plans from $10/month (monthly, quarterly, annual)
 - **Admin panel** (`/admin`): blog posts, demos, leads, website orders (search, create, edit, delete, CSV export)
 - **Free website audit** (`/audit`): scores any public site for SEO, speed, mobile and security (`src/lib/audit.ts`), blocks private and internal addresses (SSRF-safe), is rate limited, and turns results into leads (source `audit`)

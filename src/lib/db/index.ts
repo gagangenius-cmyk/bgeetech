@@ -7,6 +7,7 @@ import { seedDemos } from "@/lib/db/seed";
 import { seedPostsV2 } from "@/lib/db/seed-posts";
 import { seedPostsV3 } from "@/lib/db/seed-posts-3";
 import { seedPostsV4 } from "@/lib/db/seed-posts-4";
+import { seedPostsV5 } from "@/lib/db/seed-posts-5";
 
 export type DB = {
   sequelize: Sequelize;
@@ -210,6 +211,15 @@ async function seed(db: DB) {
       });
     }
     await db.Setting.create({ key: "seed_posts_v4", value: "1" });
+  }
+  if (!(await db.Setting.findOne({ where: { key: "seed_posts_v5" } }))) {
+    for (const { date, ...p } of seedPostsV5) {
+      await db.Post.findOrCreate({
+        where: { slug: p.slug },
+        defaults: { ...p, published: true, publishedAt: new Date(date), readMinutes: Math.max(2, Math.round(p.body.split(/s+/).length / 200)) },
+      });
+    }
+    await db.Setting.create({ key: "seed_posts_v5", value: "1" });
   }
   if ((await db.Demo.count()) === 0) {
     for (const d of seedDemos) await db.Demo.create({ ...d, published: true });
