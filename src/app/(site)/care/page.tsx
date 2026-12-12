@@ -7,7 +7,7 @@ import { FinalCta } from "@/components/sections/more";
 import { SectionHeading } from "@/components/sections/services-grid";
 
 export const metadata = pageMeta({
-  title: "Website Care Plans: Updates, Backups, Security and Support",
+  title: "Website Care Plans: Updates, Backups & Support",
   description: "Monthly care plans that keep your website secure, fast and online, with backups, updates, monitoring and hours of fixes included.",
   path: "/care",
 });

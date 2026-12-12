@@ -13,6 +13,7 @@ export function PageHero({
   children,
   crumbs,
   art,
+  artAlt = "",
 }: {
   eyebrow: string;
   title: string;
@@ -21,6 +22,8 @@ export function PageHero({
   crumbs?: { name: string; path: string }[];
   /** Optional framed illustration shown beside the headline on large screens. */
   art?: Art;
+  /** Alt text when the illustration carries meaning (e.g. a demo screenshot). */
+  artAlt?: string;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink pb-20 pt-32 text-white sm:pt-40">
@@ -68,7 +71,7 @@ export function PageHero({
             <div className="relative">
               <div aria-hidden className="absolute -inset-3 rounded-[2rem] bg-linear-to-br from-brand/40 to-accent/40 opacity-70 blur-xl" />
               <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-white/20 shadow-2xl shadow-black/40">
-                <ArtImage art={art} priority sizes="(min-width: 1024px) 40vw, 100vw" />
+                <ArtImage art={art} alt={artAlt} priority sizes="(min-width: 1024px) 40vw, 100vw" />
               </div>
             </div>
           </Reveal>

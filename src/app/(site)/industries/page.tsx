@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 import { verticals } from "@/lib/verticals";
 
 export const metadata = pageMeta({
-  title: "Industries: Software and Websites Built for Your Business",
+  title: "Industries: Software & Websites by Sector",
   description: "Websites, CRM, POS, ERP and AI for real estate, immigration, clinics, restaurants, retail, education, logistics and startups.",
   path: "/industries",
 });
@@ -28,7 +28,7 @@ export default function IndustriesPage() {
               <Link href={`/industries/${v.slug}`} className="block h-full">
                 <SpotlightCard className="flex h-full flex-col p-0">
                   <div className="aspect-[16/9] overflow-hidden">
-                    <ArtImage art={serviceArt(v.artService)} className="transition-transform duration-700 group-hover:scale-105" />
+                    <ArtImage art={serviceArt(v.artService)} alt={`Software for ${v.name.toLowerCase()} illustration`} className="transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <h2 className="flex items-start justify-between gap-2 font-display text-xl font-bold">

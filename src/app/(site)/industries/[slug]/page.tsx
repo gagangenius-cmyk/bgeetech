@@ -13,7 +13,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { serviceArt } from "@/lib/art";
 import { getDemos } from "@/lib/db/queries";
 import { JsonLd, faqPage, webPage } from "@/lib/jsonld";
-import { pageMeta } from "@/lib/seo";
+import { clip, pageMeta } from "@/lib/seo";
 import { services } from "@/lib/site";
 import { verticalBySlug, verticals } from "@/lib/verticals";
 
@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   const { slug } = await params;
   const v = verticalBySlug(slug);
   if (!v) return {};
-  return pageMeta({ title: v.headline, description: v.intro.slice(0, 158), path: `/industries/${v.slug}` });
+  // Titles stay under 60 characters including the " | BGeetech" suffix.
+  return pageMeta({ title: v.headline.length > 49 ? `${v.name}: Websites & Software` : v.headline, description: clip(v.intro), path: `/industries/${v.slug}` });
 }
 
 async function Demos({ categories }: { categories: string[] }) {

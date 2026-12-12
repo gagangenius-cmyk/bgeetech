@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 import { faqs, services } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "FAQ: Pricing, Process, Support and Free Consultation",
+  title: "FAQ: Pricing, Process & Free Consultation",
   description: "Answers to common questions about our free 30-minute consultation, pricing, how projects work, bug fixing, support and payments.",
   path: "/faq",
 });

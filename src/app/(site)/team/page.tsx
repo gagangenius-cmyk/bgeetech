@@ -9,7 +9,7 @@ import { team } from "@/lib/team";
 
 export const metadata = pageMeta({
   title: "Our Team: Founder, CEO and Specialists",
-  description: "Meet the BGeetech team: our founder, CEO, project leader, content writer, SEO specialist and digital branding manager.",
+  description: "Meet the people who design, build and support your project: founder, CEO, delivery lead, and content, SEO and brand specialists.",
   path: "/team",
 });
 

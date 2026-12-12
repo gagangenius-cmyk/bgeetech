@@ -38,7 +38,7 @@ export function ServicesGrid({ limit }: { limit?: number }) {
           <Link href={`/services/${s.slug}`} className="block h-full">
             <SpotlightCard className="h-full p-0">
               <div className="relative aspect-[16/9] overflow-hidden">
-                <ArtImage art={serviceArt(s.slug)} className="transition-transform duration-700 group-hover:scale-105" />
+                <ArtImage art={serviceArt(s.slug)} alt={`${s.title} illustration`} className="transition-transform duration-700 group-hover:scale-105" />
                 <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
                 <span className="absolute bottom-3 left-5 grid size-11 place-items-center rounded-xl bg-white/90 text-brand shadow-lg backdrop-blur transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   <ServiceIcon name={s.icon} className="size-5" />

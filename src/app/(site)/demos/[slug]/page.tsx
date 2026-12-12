@@ -11,13 +11,14 @@ import { ButtonLink } from "@/components/ui/button";
 import { getDemo } from "@/lib/db/queries";
 import { JsonLd, softwareApplication } from "@/lib/jsonld";
 import { demoArt } from "@/lib/art";
-import { pageMeta } from "@/lib/seo";
+import { clip, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/demos/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const d = await getDemo(slug);
   if (!d) return {};
-  return pageMeta({ title: `${d.title}: Live Demo`, description: `${d.summary} Try the live demo, or get a version tailored to your business.`.slice(0, 158), path: `/demos/${d.slug}`, image: d.imageUrl || undefined, ownOgImage: true });
+  // Very short names (e.g. "HRMS") get a more descriptive title.
+  return pageMeta({ title: d.title.length < 20 ? `${d.title} Software: Free Live Demo` : `${d.title}: Live Demo`, description: clip(`${d.summary} Try the live demo, or get a version tailored to your business.`), path: `/demos/${d.slug}`, image: d.imageUrl || undefined, ownOgImage: true });
 }
 
 async function Detail({ params }: { params: PageProps<"/demos/[slug]">["params"] }) {
@@ -28,7 +29,7 @@ async function Detail({ params }: { params: PageProps<"/demos/[slug]">["params"]
   return (
     <>
       <JsonLd data={softwareApplication(d)} />
-      <PageHero crumbs={[{ name: "Demos", path: "/demos" }, { name: d.title, path: `/demos/${d.slug}` }]} art={d.imageUrl ? { src: d.imageUrl, srcSet: d.imageUrl } : demoArt(d.category)} eyebrow={d.category} title={d.title} body={d.summary}>
+      <PageHero crumbs={[{ name: "Demos", path: "/demos" }, { name: d.title, path: `/demos/${d.slug}` }]} art={d.imageUrl ? { src: d.imageUrl, srcSet: d.imageUrl } : demoArt(d.category)} artAlt={`${d.title} demo: ${d.category} software screen`} eyebrow={d.category} title={d.title} body={d.summary}>
         <div className="flex flex-wrap items-center gap-3">
           {d.url ? (
             <ButtonLink href={d.url} target="_blank" rel="noopener noreferrer">

@@ -157,13 +157,14 @@ export function ConsentBanner() {
     setForced(false);
     setDetails(false);
   };
-  const btn = "min-h-11 flex-1 rounded-full border px-5 text-sm font-semibold transition active:scale-[0.98]";
+  const btn = "min-h-11 flex-1 rounded-full border px-3 text-xs font-semibold transition active:scale-[0.98] sm:px-5 sm:text-sm";
 
   return (
-    <div role="dialog" aria-modal="false" aria-label="Cookie preferences" className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-h-[80dvh] max-w-2xl overflow-y-auto rounded-2xl border border-border bg-card p-5 shadow-2xl lg:bottom-5">
-      <p className="font-display text-lg font-bold">Your privacy choices</p>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-        We use essential cookies to run the site. With your permission we also use analytics and marketing cookies to understand how it is used and to measure our advertising. You can change your mind at any time. See our{" "}
+    <div role="dialog" aria-modal="false" aria-label="Cookie preferences" className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-h-[80dvh] max-w-2xl overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-2xl sm:p-5 lg:bottom-5">
+      <p className="font-display text-base font-bold sm:text-lg">Your privacy choices</p>
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+        We use essential cookies to run the site, and with your permission analytics and marketing cookies.{" "}
+        <span className="hidden sm:inline">You can change your mind at any time. </span>See our{" "}
         <Link href="/privacy" className="font-semibold text-brand underline">
           privacy policy
         </Link>
@@ -178,7 +179,7 @@ export function ConsentBanner() {
         </div>
       )}
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+      <div className={cn("mt-3 gap-2 sm:mt-4", details ? "flex flex-col sm:flex-row" : "grid grid-cols-3 sm:flex")}>
         <button type="button" onClick={() => done(false, false)} className={cn(btn, "border-border bg-card hover:bg-muted")}>
           Reject all
         </button>

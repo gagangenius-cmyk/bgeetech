@@ -7,7 +7,7 @@ import { getPosts } from "@/lib/db/queries";
 
 export const metadata = pageMeta({
   title: "Insights: Websites, CRM, ERP and AI Guides",
-  description: "Practical, plain-English guides on website costs, CRM vs ERP, bug fixing, AI chatbots and growing your business online.",
+  description: "Plain-English articles on planning software projects, choosing what to build or buy, website performance and getting more from technology.",
   path: "/blog",
 });
 

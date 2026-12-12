@@ -3,6 +3,20 @@ import { site } from "@/lib/site";
 
 export const absoluteUrl = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 
+/**
+ * Shortens text for a meta description without cutting a word in half. Prefers ending on a full sentence;
+ * otherwise cuts at the last word boundary and adds an ellipsis.
+ */
+export function clip(text: string, max = 158): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const sentence = cut.lastIndexOf(". ");
+  if (sentence >= max * 0.55) return cut.slice(0, sentence + 1);
+  const word = cut.slice(0, max - 1).lastIndexOf(" ");
+  return `${cut.slice(0, word > 0 ? word : max - 1).replace(/[\s,;:.-]+$/, "")}…`;
+}
+
 type PageMeta = {
   title: string;
   description: string;
@@ -22,13 +36,15 @@ type PageMeta = {
  * and a title that fits the template ("%s | BGeetech") without being duplicated.
  */
 export function pageMeta({ title, description, path, image, type = "website", publishedTime, modifiedTime, noindex, ownOgImage }: PageMeta): Metadata {
+  // Absolute canonical. Next prints the homepage as the bare origin; sitemap and JSON-LD use the same form.
   const url = absoluteUrl(path);
   // Setting openGraph/twitter on a page replaces the parent's (including its image), so fall back to the site card explicitly.
   const img = image ?? (ownOgImage ? undefined : absoluteUrl("/opengraph-image"));
   return {
-    title,
+    // Keep the full <title> under ~60 characters: long titles drop the " | BGeetech" suffix instead of being truncated in results.
+    title: title.length > 49 ? { absolute: title } : title,
     description,
-    alternates: { canonical: path, types: { "application/rss+xml": "/feed.xml" } },
+    alternates: { canonical: url, types: { "application/rss+xml": "/feed.xml" } },
     openGraph: {
       title: `${title} | ${site.name}`,
       description,

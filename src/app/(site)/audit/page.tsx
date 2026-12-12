@@ -4,7 +4,7 @@ import { AuditTool } from "@/components/audit-tool";
 import { PageHero } from "@/components/page-hero";
 
 export const metadata = pageMeta({
-  title: "Free Website Audit: SEO, Speed, Mobile and Security Check",
+  title: "Free Website Audit: SEO, Speed & Security",
   description: "Check any website in seconds. Get a score and the top fixes for SEO, speed, mobile friendliness and security, free and with no sign-up.",
   path: "/audit",
 });

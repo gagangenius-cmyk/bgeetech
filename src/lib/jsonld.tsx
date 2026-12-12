@@ -10,6 +10,9 @@ export function JsonLd({ data }: { data: Json | Json[] }) {
 }
 
 const ORG_ID = `${site.url}/#organization`;
+/** Stable @id for a team member, so Organization.founder/employee and the /team Person nodes are one entity. */
+export const personId = (slug: string) => `${absoluteUrl("/team")}#${slug}`;
+const founder = team.find((m) => m.role === "Founder");
 const SITE_ID = `${site.url}/#website`;
 
 /** Social profiles for the `sameAs` property. Add real URLs in `site.socials` (LinkedIn, X, Facebook, Instagram, YouTube...). */
@@ -20,7 +23,7 @@ export const organization = (): Json => ({
   "@type": "Organization",
   "@id": ORG_ID,
   name: site.name,
-  url: site.url,
+  url: site.url, // same form as the rendered canonical (Next prints the root as the bare origin)
   logo: { "@type": "ImageObject", url: absoluteUrl("/icons/512"), width: 512, height: 512 },
   image: absoluteUrl("/opengraph-image"),
   description: site.description,
@@ -29,7 +32,8 @@ export const organization = (): Json => ({
   telephone: `+${site.whatsappNumber}`,
   address: { "@type": "PostalAddress", addressLocality: site.address.city, addressCountry: site.address.country },
   areaServed: "Worldwide",
-  founder: { "@type": "Person", name: "Karan" },
+  ...(founder ? { founder: { "@id": personId(founder.slug) } } : {}),
+  employee: team.map((m) => ({ "@id": personId(m.slug) })),
   knowsAbout: ["Website development", "Web application development", "Mobile app development", "CRM software", "ERP software", "POS software", "HRMS software", "AI chatbots", "Business automation", "Bug fixing and software maintenance", "SEO"],
   contactPoint: [
     { "@type": "ContactPoint", contactType: "sales", email: site.email, telephone: `+${site.whatsappNumber}`, availableLanguage: ["English", "Hindi"] },
@@ -41,7 +45,7 @@ export const website = (): Json => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": SITE_ID,
-  url: site.url,
+  url: site.url, // same form as the rendered canonical (Next prints the root as the bare origin)
   name: site.name,
   description: site.description,
   inLanguage: "en",
@@ -71,7 +75,6 @@ export const serviceSchema = (s: Service, faqs?: { q: string; a: string }[]): Js
   serviceType: s.title,
   provider: { "@id": ORG_ID },
   areaServed: "Worldwide",
-  isRelatedTo: undefined,
   hasOfferCatalog: { "@type": "OfferCatalog", name: `${s.title}: what you get`, itemListElement: s.outcomes.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o } })) },
   offers: {
     "@type": "Offer",
@@ -99,11 +102,24 @@ export const pricingSchema = (): Json => ({
     "@type": "ListItem",
     position: i + 1,
     item: {
-      "@type": "Product",
+      "@type": "Service",
       name: `${p.name} package`,
       description: `${p.blurb} Includes: ${p.features.join(", ")}.`,
-      brand: { "@id": ORG_ID },
-      ...(p.price !== null ? { offers: { "@type": "Offer", priceCurrency: "USD", price: p.price, url: absoluteUrl("/pricing"), availability: "https://schema.org/InStock" } } : {}),
+      provider: { "@id": ORG_ID },
+      areaServed: "Worldwide",
+      ...(p.price !== null
+        ? {
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "USD",
+              price: p.price,
+              ...(p.period === "month" ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "USD", unitCode: "MON" } } : {}),
+              description: p.price === 0 ? "Free" : p.period === "month" ? "Starting price per month" : "Starting price per project",
+              url: absoluteUrl("/pricing"),
+              availability: "https://schema.org/InStock",
+            },
+          }
+        : {}),
     },
   })),
 });
@@ -144,6 +160,7 @@ export const teamSchema = (): Json[] =>
   team.map((m) => ({
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": personId(m.slug),
     name: m.name,
     jobTitle: m.role,
     description: m.bio,

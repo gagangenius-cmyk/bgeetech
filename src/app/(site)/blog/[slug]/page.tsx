@@ -10,14 +10,14 @@ import { blogArt } from "@/lib/art";
 import { PostCard } from "@/components/post-browser";
 import { getPost, getPosts } from "@/lib/db/queries";
 import { JsonLd, blogPosting } from "@/lib/jsonld";
-import { pageMeta } from "@/lib/seo";
+import { clip, pageMeta } from "@/lib/seo";
 import { services } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = await getPost(slug);
   if (!p) return {};
-  return pageMeta({ title: p.title, description: p.excerpt || p.body.slice(0, 155), path: `/blog/${p.slug}`, type: "article", publishedTime: p.date, modifiedTime: p.updated, image: p.coverUrl || undefined, ownOgImage: true });
+  return pageMeta({ title: p.title, description: clip(p.excerpt || p.body), path: `/blog/${p.slug}`, type: "article", publishedTime: p.date, modifiedTime: p.updated, image: p.coverUrl || undefined, ownOgImage: true });
 }
 
 // Contextual internal links: each article category points to the services most relevant to it.

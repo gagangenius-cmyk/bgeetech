@@ -15,7 +15,7 @@ export function PostCard({ p }: { p: CardPost }) {
     <Link href={`/blog/${p.slug}`} className="block h-full">
       <SpotlightCard className="flex h-full flex-col p-0">
         <div className="aspect-[16/9] overflow-hidden">
-          <ArtImage art={p.coverUrl ? { src: p.coverUrl, srcSet: p.coverUrl } : blogArt(p.category)} className="transition-transform duration-700 group-hover:scale-105" />
+          <ArtImage art={p.coverUrl ? { src: p.coverUrl, srcSet: p.coverUrl } : blogArt(p.category)} alt={`Cover image: ${p.title}`} className="transition-transform duration-700 group-hover:scale-105" />
         </div>
         <div className="flex flex-1 flex-col p-6">
           <div className="flex items-center justify-between text-xs">

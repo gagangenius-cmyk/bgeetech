@@ -54,7 +54,7 @@ export function DemoGrid({ demos }: { demos: DemoView[] }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={d.imageUrl} alt={`${d.title} screenshot`} className="size-full object-cover object-top" loading="lazy" />
               ) : (
-                <ArtImage art={demoArt(d.category)} className="transition-transform duration-700 group-hover:scale-105" />
+                <ArtImage art={demoArt(d.category)} alt={`${d.title}: ${d.category} software illustration`} className="transition-transform duration-700 group-hover:scale-105" />
               )}
               <span className="absolute left-3 top-3 rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{d.category}</span>
             </div>

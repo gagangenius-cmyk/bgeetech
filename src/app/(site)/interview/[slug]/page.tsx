@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/sections/more";
 import { interviewUpdated, topicBySlug, topics } from "@/lib/interview";
 import { JsonLd, faqPage, webPage } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
+import { services } from "@/lib/site";
 
 export function generateStaticParams() {
   return topics.map((t) => ({ slug: t.slug }));
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/interview/[slug]"
   if (!t) return {};
   return pageMeta({
     title: `${t.name} Interview Questions and Answers`,
-    description: `Top ${t.qa.length} scenario-based ${t.name} interview questions with clear answers. ${t.intro}`.slice(0, 158),
+    description: `${t.qa.length} scenario-based ${t.name} interview questions with model answers. Try each one yourself first, then open the answer.`,
     path: `/interview/${t.slug}`,
   });
 }
@@ -94,6 +95,26 @@ export default async function InterviewTopicPage({ params }: PageProps<"/intervi
             {next.name} <ArrowRight className="size-4" aria-hidden />
           </Link>
         </nav>
+
+        <section aria-labelledby="hire" className="mt-10 rounded-3xl border border-border bg-card p-6">
+          <h2 id="hire" className="font-display text-xl font-bold">
+            Need {t.name} work done instead?
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted-foreground">
+            The BGeetech team builds and fixes software every day. If you need a developer for a project rather than an interview, see what we build:
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {services
+              .filter((sv) => ["web-app-development", "mobile-app-development", "bug-fixing-maintenance", "automation-integrations"].includes(sv.slug))
+              .map((sv) => (
+                <li key={sv.slug}>
+                  <Link href={`/services/${sv.slug}`} className="inline-flex min-h-10 items-center rounded-full border border-border px-4 text-sm font-medium hover:border-brand/60 hover:text-brand">
+                    {sv.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
 
         <section aria-labelledby="related" className="mt-10 rounded-3xl border border-border bg-card p-6">
           <h2 id="related" className="font-display text-xl font-bold">

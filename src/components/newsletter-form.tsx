@@ -37,7 +37,7 @@ export function NewsletterForm() {
       </div>
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <label className="mt-3 flex items-start gap-2 text-xs text-white/60">
-        <input type="checkbox" name="consent" className="mt-0.5 size-4 accent-[var(--accent)]" />
+        <input type="checkbox" name="consent" className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]" />
         <span>Yes, email me tips and updates. Unsubscribe any time. See our privacy policy.</span>
       </label>
       {state.error && (

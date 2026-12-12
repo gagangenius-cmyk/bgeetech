@@ -69,6 +69,10 @@ export type Service = {
   outcomes: string[];
   from: number; // USD starting price (0 = free)
   unit: string; // e.g. "per project", "per month", "per fix"
+  /** Search title (without the " | BGeetech" suffix, which the layout template adds). Keep under 50 characters. */
+  metaTitle: string;
+  /** Search description: one complete sentence or two, 120 to 160 characters, never cut mid-word. */
+  metaDescription: string;
 };
 
 export const services: Service[] = [
@@ -80,6 +84,8 @@ export const services: Service[] = [
     outcomes: ["Custom responsive design", "SEO-ready, fast-loading pages", "Easy content management"],
     from: 299,
     unit: "per project",
+    metaTitle: "Website Development from $299",
+    metaDescription: "Fast, SEO-ready business websites, landing pages and portfolios designed around your brand. From $299 per project. First 30 minutes free.",
   },
   {
     slug: "web-app-development",
@@ -89,6 +95,8 @@ export const services: Service[] = [
     outcomes: ["Requirements and UX planning", "Secure accounts and user roles", "Admin dashboards and reporting"],
     from: 1500,
     unit: "per project",
+    metaTitle: "Custom Web App Development from $1,500",
+    metaDescription: "Custom web applications, portals and dashboards with secure accounts, user roles and admin tools. From $1,500 per project.",
   },
   {
     slug: "mobile-app-development",
@@ -98,6 +106,8 @@ export const services: Service[] = [
     outcomes: ["iOS and Android builds", "API and backend integration", "App store submission support"],
     from: 2500,
     unit: "per project",
+    metaTitle: "iOS & Android App Development from $2,500",
+    metaDescription: "Android and iOS apps, native or cross-platform, from MVP to app store launch. From $2,500 per project. First 30 minutes free.",
   },
   {
     slug: "crm-software",
@@ -107,6 +117,8 @@ export const services: Service[] = [
     outcomes: ["Lead capture and pipeline", "Client records and documents", "Automated reminders and reports"],
     from: 1200,
     unit: "per project",
+    metaTitle: "Custom CRM Software from $1,200",
+    metaDescription: "Custom CRM for leads, pipelines, client records and follow-ups, built for real estate, immigration, education and more. From $1,200.",
   },
   {
     slug: "erp-software",
@@ -116,6 +128,8 @@ export const services: Service[] = [
     outcomes: ["Inventory, purchase and sales", "Accounting and invoicing", "Role-based access and reports"],
     from: 3000,
     unit: "per project",
+    metaTitle: "ERP Software Development from $3,000",
+    metaDescription: "ERP that connects inventory, accounting, sales, HR and operations with role-based access and data migration. From $3,000 per project.",
   },
   {
     slug: "pos-hrms-software",
@@ -125,6 +139,8 @@ export const services: Service[] = [
     outcomes: ["Billing, stock and receipts", "Attendance, leave and payroll", "Multi-branch reports"],
     from: 900,
     unit: "per project",
+    metaTitle: "POS & HRMS Software from $900",
+    metaDescription: "POS billing for shops and restaurants, and HRMS for attendance, leave and payroll. From $900 per project. First 30 minutes free.",
   },
   {
     slug: "ecommerce-development",
@@ -134,6 +150,8 @@ export const services: Service[] = [
     outcomes: ["Store design and catalogue", "Payment and shipping set-up", "Orders, inventory and analytics"],
     from: 1200,
     unit: "per project",
+    metaTitle: "E-commerce Development from $1,200",
+    metaDescription: "Online stores with catalogue, checkout, payments and shipping, built to convert. From $1,200 per project. First 30 minutes free.",
   },
   {
     slug: "ai-solutions",
@@ -143,6 +161,8 @@ export const services: Service[] = [
     outcomes: ["Custom AI chatbot or assistant", "Knowledge-base and data integration", "Safety, testing and monitoring"],
     from: 800,
     unit: "per project",
+    metaTitle: "AI Chatbots & Assistants from $800",
+    metaDescription: "Custom AI chatbots, assistants and automations grounded in your content, with human hand-off. From $800 per project. First 30 minutes free.",
   },
   {
     slug: "automation-integrations",
@@ -152,6 +172,8 @@ export const services: Service[] = [
     outcomes: ["Workflow and approval automation", "Integrations: CRM, WhatsApp, payments", "Automated reports and alerts"],
     from: 500,
     unit: "per project",
+    metaTitle: "Workflow Automation & Integrations from $500",
+    metaDescription: "Connect CRMs, WhatsApp, email and payment tools and automate repetitive work, with monitoring and alerts. From $500. First 30 minutes free.",
   },
   {
     slug: "bug-fixing-maintenance",
@@ -161,6 +183,8 @@ export const services: Service[] = [
     outcomes: ["Bug diagnosis and fixes", "Security and performance updates", "Care plans with priority support"],
     from: 30,
     unit: "per fix",
+    metaTitle: "Bug Fixing & Software Maintenance from $30",
+    metaDescription: "Fast bug fixes, updates and ongoing care for websites and apps, including ones built by others. From $30 per fix. First 30 minutes free.",
   },
   {
     slug: "ui-ux-design",
@@ -170,6 +194,8 @@ export const services: Service[] = [
     outcomes: ["UX audit and user flows", "Clickable prototypes", "Design system and brand kit"],
     from: 400,
     unit: "per project",
+    metaTitle: "UI/UX Design from $400",
+    metaDescription: "UX audits, user flows, clickable prototypes and design systems that make your product easy to use. From $400 per project. First 30 minutes free.",
   },
   {
     slug: "seo-digital-marketing",
@@ -179,6 +205,8 @@ export const services: Service[] = [
     outcomes: ["Technical SEO and keyword plan", "Content and blog writing", "Reporting and conversion tracking"],
     from: 150,
     unit: "per month",
+    metaTitle: "SEO & Digital Marketing from $150/month",
+    metaDescription: "Technical SEO, keyword planning, content and reporting that bring in qualified enquiries. From $150 per month. First 30 minutes free.",
   },
   {
     slug: "cloud-hosting-devops",
@@ -188,6 +216,8 @@ export const services: Service[] = [
     outcomes: ["Managed hosting and SSL", "Automated deployments", "Backups and uptime monitoring"],
     from: 100,
     unit: "per month",
+    metaTitle: "Cloud Hosting & DevOps from $100/month",
+    metaDescription: "Managed hosting, SSL, automated deployments, backups and uptime monitoring for your software. From $100 per month. First 30 minutes free.",
   },
   {
     slug: "security-audit",
@@ -197,6 +227,8 @@ export const services: Service[] = [
     outcomes: ["Vulnerability review", "Hardening and fixes", "Security report with priorities"],
     from: 400,
     unit: "per audit",
+    metaTitle: "Website & Software Security Audit from $400",
+    metaDescription: "Vulnerability review and hardening for websites and business software, with a prioritised fix report. From $400 per audit.",
   },
   {
     slug: "technology-consulting",
@@ -206,6 +238,8 @@ export const services: Service[] = [
     outcomes: ["Free 30-minute first consultation", "Written recommendations and roadmap", "Extended 60-minute deep-dive sessions"],
     from: 0,
     unit: "first 30 minutes free",
+    metaTitle: "Technology Consulting: First 30 Minutes Free",
+    metaDescription: "Expert advice on technology choices, architecture and roadmaps, with written recommendations. Your first 30 minutes are free.",
   },
 ];
 
@@ -326,7 +360,7 @@ export const plans: Plan[] = [
     price: 49,
     period: "month",
     blurb: "Bug fixing, updates and priority support for your existing website or software.",
-    features: ["Bug fixes and updates", "Security patches and backups", "Uptime and performance checks", "Reply within 1 business day"],
+    features: ["Bug fixes and updates", "Security patches and backups", "Uptime and performance checks", "Email support, reply within 2 business days"],
     highlight: false,
   },
 ];
@@ -372,10 +406,10 @@ export const packageCatalog = {
 } as const;
 
 export const faqs = [
-  { q: "Is the first consultation really free?", a: "Yes. Your first 30 minutes with an expert are free, with no obligation. If you want a longer deep-dive, 60-minute sessions are available at a fixed price." },
+  { q: "Is the first consultation really free?", a: `Yes. Your first ${consultation.freeMinutes} minutes with an expert are free, with no obligation. If you want a longer deep-dive, a ${consultation.extendedMinutes}-minute session is a fixed $${consultation.extendedUsd}.` },
   { q: "What do you build?", a: "Websites, web and mobile apps, CRM, ERP, POS and HRMS software, e-commerce stores, AI chatbots and automations, plus design, SEO, hosting and security." },
   { q: "Can you fix or take over software built by someone else?", a: "Yes. We diagnose and fix bugs, update outdated code and provide ongoing care plans, even for projects we did not build." },
-  { q: "How does pricing and payment work?", a: "Starting prices are published. After your free call you get a fixed-scope proposal. Projects are paid in agreed milestones, and care plans are billed monthly, quarterly or annually." },
+  { q: "How does pricing and payment work?", a: "Starting prices are published. After your free call you get a fixed-scope proposal. Projects are paid in agreed milestones, and care plans are billed monthly, quarterly or annually. One-off bug fixes start at $30 per fix; if you need fixes every month, a care plan (from $49 a month, with fix hours included) usually costs less." },
   { q: "Do you provide invoices for companies?", a: "Yes. Corporate buyers can add a tax ID at checkout and receive a compliant PDF invoice." },
   { q: "What happens after launch?", a: "We offer bug fixing, updates, hosting and monitoring. Choose a care plan or call on us as needed." },
 ];
