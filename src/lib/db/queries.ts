@@ -75,7 +75,7 @@ const fallbackPosts = (): PostView[] =>
 const fallbackDemos = (): DemoView[] => seedDemos.map((d) => toDemo({ ...d, url: "", demoUser: "", demoPass: "", imageUrl: "" }));
 
 function warn(what: string) {
-  console.error(`${what}: database unavailable, using built-in content`);
+  console.warn(`${what}: database unavailable, using built-in content`);
 }
 
 export async function getPosts(opts: { withBody?: boolean } = {}): Promise<PostView[]> {

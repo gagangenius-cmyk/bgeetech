@@ -550,6 +550,8 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   }
 };
 
+import { seedPostsV7 } from "@/lib/db/seed-posts-7";
+
 export type Post = {
   slug: string;
   title: string;
@@ -561,6 +563,7 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  ...seedPostsV7.map(({ body, ...p }) => ({ ...p, readMinutes: Math.max(2, Math.round(body.split(/\s+/).length / 200)), body: [{ p: body }] })),
   {
     slug: "how-to-prepare-for-a-technology-consultation",
     title: "How to prepare for a technology consultation",

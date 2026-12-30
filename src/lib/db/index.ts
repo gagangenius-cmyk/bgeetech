@@ -9,6 +9,7 @@ import { seedPostsV3 } from "@/lib/db/seed-posts-3";
 import { seedPostsV4 } from "@/lib/db/seed-posts-4";
 import { seedPostsV5 } from "@/lib/db/seed-posts-5";
 import { seedPostsV6 } from "@/lib/db/seed-posts-6";
+import { seedPostsV7 } from "@/lib/db/seed-posts-7";
 
 export type DB = {
   sequelize: Sequelize;
@@ -24,7 +25,8 @@ export type DB = {
   Setting: ModelStatic<Model>;
 };
 
-const g = globalThis as unknown as { __bgeeDb?: Promise<DB> };
+const DB_RETRY_MS = 30_000;
+const g = globalThis as unknown as { __bgeeDb?: Promise<DB>; __bgeeDbRetryAt?: number };
 
 function connect(): Sequelize {
   const { DB_HOST = "127.0.0.1", DB_PORT = "3306", DB_NAME, DB_USER, DB_PASS = "" } = process.env;
@@ -231,6 +233,15 @@ async function seed(db: DB) {
     }
     await db.Setting.create({ key: "seed_posts_v6", value: "1" });
   }
+  if (!(await db.Setting.findOne({ where: { key: "seed_posts_v7" } }))) {
+    for (const { date, ...p } of seedPostsV7) {
+      await db.Post.findOrCreate({
+        where: { slug: p.slug },
+        defaults: { ...p, published: true, publishedAt: new Date(date), readMinutes: Math.max(2, Math.round(p.body.split(/\s+/).length / 200)) },
+      });
+    }
+    await db.Setting.create({ key: "seed_posts_v7", value: "1" });
+  }
   if ((await db.Demo.count()) === 0) {
     for (const d of seedDemos) await db.Demo.create({ ...d, published: true });
   }
@@ -238,6 +249,9 @@ async function seed(db: DB) {
 
 /** Connects once per server process (cached on globalThis so dev reloads reuse the pool). */
 export function getDb(): Promise<DB> {
+  if (g.__bgeeDbRetryAt && Date.now() < g.__bgeeDbRetryAt) {
+    return Promise.reject(new Error("Database is temporarily unavailable"));
+  }
   g.__bgeeDb ??= (async () => {
     const sequelize = connect();
     const db: DB = { sequelize, ...defineModels(sequelize) };
@@ -248,6 +262,7 @@ export function getDb(): Promise<DB> {
     return db;
   })().catch((e) => {
     g.__bgeeDb = undefined; // allow retry on the next request
+    g.__bgeeDbRetryAt = Date.now() + DB_RETRY_MS;
     throw e;
   });
   return g.__bgeeDb;
